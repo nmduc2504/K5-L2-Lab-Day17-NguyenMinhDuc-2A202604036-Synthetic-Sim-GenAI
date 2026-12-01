@@ -1,7 +1,17 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
+- Model / công cụ: `image-generator` (model sinh ảnh tích hợp của Antigravity; đã dừng ở ảnh thứ 8/25 do lỗi giới hạn quota `RESOURCE_EXHAUSTED / HTTP 429`, cần bổ sung thêm tối thiểu 12 ảnh nữa để đủ 20–30 ảnh và ≥ 4 ảnh/nhóm theo `SCENARIO.md`).
 - Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+  - **G1 (`g1_01.png`, `g1_02.png`):** Dựa trên prompt gốc `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus`, mở rộng bối cảnh Việt Nam góc nhìn 16:9 từ kính lái (xe buýt TP.HCM trắng-xanh / xanh-vàng đỗ lề phải, học sinh đeo cặp hoặc bé trai áo đỏ bước từ sau xe buýt ra lòng đường, kèm xe máy và nhà phố).
+  - **G2 (`g2_01.png`):** Dựa trên prompt gốc `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections`, mô tả đường Hà Nội có hàng cây ban đêm mưa lớn, giọt mưa trên kính lái và cần gạt nước, người mặc áo mưa băng qua vạch kẻ đường, xe máy mặc áo mưa và ánh đèn phản chiếu mặt đường ướt.
+  - **G3 (`g3_01.png`, `g3_02.png`):** Dựa trên prompt gốc `dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime`, mô tả ngõ hẹp Việt Nam ban ngày với dây điện chằng chịt, nhà ống, quán ăn sáng/biển hiệu Việt, ô tô con/van đỗ sát lề và người đi bộ cùng xe máy đi qua khe hẹp.
+  - **G4 (`g4_01.png`, `g4_02.png`):** Dựa trên prompt gốc `dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside`, mô tả đường liên tỉnh/đèo núi Việt Nam trong sương mù dày buổi sáng, xe khách (THACO / xe khách giường nằm) và ô tô con bật đèn phía trước, người đi bộ ở lề đường bên phải.
+  - **G5 (`g5_01.png`):** Dựa trên prompt gốc `dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians`, mô tả trục đường đô thị Việt Nam giờ cao điểm chiều tối đông đúc với 2 xe buýt (VinBus vàng và xe buýt xanh), nhiều ô tô con, xe máy ken dày và người đi bộ trên vạch qua đường.
+- Số ảnh sinh ra: 8 (chưa đủ 20–30 ảnh do hết quota)            Số ảnh giữ lại: 8 (`g1_01`, `g1_02`, `g2_01`, `g3_01`, `g3_02`, `g4_01`, `g4_02`, `g5_01`; chưa loại ảnh nào trong 8 ảnh đã sinh).
 - Lỗi thường gặp ở ảnh AI:
+  - Chữ tiếng Việt trên biển hiệu cửa hàng và bảng tuyến xe buýt bị sai chính tả hoặc méo nét chữ (ví dụ `"THÚNG ẢNH 10 - KIỆM"`, `"THUÊN CHIẾN PHÁT"` ở `g1_01.png`, `"TRUYB DÁY"` ở `g1_02.png`, `"CHỮA KHÓA GÀO CHÓN"`, `"SỬA XE TẠP HÓ"` ở `g3_01.png`).
+  - Biển số xe và chữ nhỏ ở xa bị nhòe/biến dạng nhẹ (`g5_01.png`, `g4_01.png`).
+  - Góc nhìn ở một số ảnh hơi rộng như camera gắn trong khoang lái thấy cả cột chữ A và gương chiếu hậu (`g3_01.png`) hoặc nắp ca-pô dài (`g5_01.png`), thay vì camera gắn sát kính lái.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Hơn CARLA:** Bối cảnh và kết cấu bề mặt chân thực hơn nhiều (vật liệu đường ướt không bị ô vuông như CARLA, có hạt mưa trên kính lái ở `g2_01.png`, sương mù tự nhiên che khuất dần theo chiều sâu ở `g4_01.png`–`g4_02.png`); đúng đặc thù giao thông Việt Nam (ngõ hẹp, dây điện, biển hiệu, xe máy, người mặc áo mưa, trẻ em bước ra sau xe buýt); mật độ giao thông và vị trí đỗ xe hợp lý, không bị lỗi xuyên cây/cột hay leo vỉa hè như lô CARLA.
+  - **Kém CARLA:** Không tự động sinh sẵn ground-truth bounding box / segmentation mask / visibility nên phải tự gán nhãn thủ công; khó kiểm soát chính xác tuyệt đối số lượng, vị trí từng vật thể hay tạo chuỗi frame liên tiếp nhất quán; dễ phát sinh lỗi chữ biển hiệu sai hoặc biến dạng chi tiết nhỏ; và bị giới hạn bởi quota/tốc độ sinh ảnh.
